@@ -2,6 +2,7 @@
   import type { Snapshot } from '../../domain/types';
   import Bracket from '../components/Bracket.svelte';
   import MatchCard from '../components/MatchCard.svelte';
+  import { PAST_WINNERS } from '../../data/history';
 
   let { snapshot }: { snapshot: Snapshot } = $props();
   const ko = $derived(snapshot.matches.filter((x) => x.group === null));
@@ -33,6 +34,15 @@
 {#if semis.length || finalMatch}
   <h2 class="section-title">Turnierbaum</h2>
   <Bracket {semis} final={finalMatch} third={find('Spiel um Platz 3')} liveIndex={snapshot.started ? snapshot.liveIndex : null} />
+{/if}
+
+{#if PAST_WINNERS.length > 0}
+  <h2 class="section-title">Bisherige Sieger</h2>
+  <ul class="card ranking">
+    {#each PAST_WINNERS as w}
+      <li>{w.year} – {w.team}</li>
+    {/each}
+  </ul>
 {/if}
 
 <style>
