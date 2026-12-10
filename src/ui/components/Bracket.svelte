@@ -1,18 +1,23 @@
 <script lang="ts">
+  import { DELAY_SHOW_MIN, formatTime } from '../../domain/schedule';
   import type { ScheduledMatch } from '../../domain/types';
   import { myTeam } from '../myTeam.svelte';
 
-  let { semis, final, third, liveIndex }: {
+  let { semis, final, third, liveIndex, delay = 0 }: {
     semis: ScheduledMatch[];
     final?: ScheduledMatch;
     third?: ScheduledMatch;
     liveIndex: number | null;
+    delay?: number;
   } = $props();
 </script>
 
 {#snippet box(m: ScheduledMatch)}
   <div class="box" class:live={liveIndex !== null && m.index === liveIndex}>
-    <div class="round">Spiel {m.nr} · {m.round}</div>
+    <div class="round">
+      Spiel {m.nr} · {m.round}
+      {#if !m.finished && m.startMinutes !== null}<span class="num">{delay >= DELAY_SHOW_MIN ? '~' + formatTime(m.startMinutes + delay) : formatTime(m.startMinutes)}</span>{/if}
+    </div>
     {#each [{ side: m.homeSide, goals: m.homeGoals }, { side: m.awaySide, goals: m.awayGoals }] as { side, goals }}
       <div class="row" class:pending={!side.team} class:mine={side.team === myTeam.name} class:winner={m.winner !== null && m.winner === side.team}>
         <span class="name">{side.label}</span>
@@ -45,6 +50,7 @@
   .third { width: calc(50% - 8px); margin: 12px 0 0 auto; }
   .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 6px 8px; min-width: 0; }
   .box.live { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent) inset; }
+    .round .num { margin-left: 4px; color: var(--accent-text); }
   .round { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 4px; }
   .row { display: flex; justify-content: space-between; gap: 6px; font-size: 0.85rem; color: var(--text-muted); padding: 2px 0; }
   .name { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }

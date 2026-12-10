@@ -18,7 +18,10 @@ export function buildSnapshot(data: TournamentData, parseWarnings: string[] = []
   // Vor dem ersten Ergebnis und vor der Startzeit läuft noch nichts
   const started = lastIndex !== null || startsAt === null || now >= startsAt;
   const d = new Date(now);
-  const delay = started && liveIndex !== null
+  // Verzug nur am Turniertag und solange kein späteres Spiel schon ein Ergebnis hat (vergessenes Ergebnis)
+  const sameDay = startsAt === null || new Date(startsAt).toDateString() === d.toDateString();
+  const skipped = lastIndex !== null && liveIndex !== null && lastIndex > liveIndex;
+  const delay = started && liveIndex !== null && sameDay && !skipped
     ? delayMinutes(matches[liveIndex].startMinutes, data.settings.matchMinutes, d.getHours() * 60 + d.getMinutes())
     : 0;
   return {

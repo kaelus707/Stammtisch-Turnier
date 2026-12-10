@@ -18,6 +18,8 @@
   let now = $state(Date.now());
 
   onMount(() => {
+    // Nur im TV-Modus die Grundschrift skalieren, damit auch rem-basierte Komponenten mitwachsen
+    document.documentElement.style.fontSize = 'clamp(16px, 1.25vw, 28px)';
     const tick = setInterval(() => (now = Date.now()), 1000);
     // Bildschirm wach halten; geht beim Tab-Wechsel verloren, daher neu anfordern. Fehler egal.
     let lock: { release(): Promise<void> } | undefined;
@@ -30,6 +32,7 @@
     wake();
     document.addEventListener('visibilitychange', onVisible);
     return () => {
+      document.documentElement.style.fontSize = '';
       clearInterval(tick);
       document.removeEventListener('visibilitychange', onVisible);
       lock?.release().catch(() => {});
@@ -86,7 +89,6 @@
 </div>
 
 <style>
-  .tv { font-size: clamp(1rem, 1.4vw + 0.3rem, 1.6rem); }
   .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 1.1em; }
   .dot { display: inline-block; width: 0.5em; height: 0.5em; margin-right: 0.4em; border-radius: 50%; background: #3ecf6e; }
   .dot.off { background: var(--text-muted); }

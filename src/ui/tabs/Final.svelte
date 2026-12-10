@@ -33,7 +33,7 @@
 
 {#if semis.length || finalMatch}
   <h2 class="section-title">Turnierbaum</h2>
-  <Bracket {semis} final={finalMatch} third={find('Spiel um Platz 3')} liveIndex={snapshot.started ? snapshot.liveIndex : null} />
+  <Bracket {semis} final={finalMatch} third={find('Spiel um Platz 3')} liveIndex={snapshot.started ? snapshot.liveIndex : null} delay={snapshot.delay} />
 {/if}
 
 {#if PAST_WINNERS.length > 0}

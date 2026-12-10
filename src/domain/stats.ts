@@ -6,7 +6,7 @@ const byName = (a: string, b: string): number => a.localeCompare(b, 'de');
 /** Kennzahlen über alle beendeten Spiele mit zwei echten Teams; null, wenn es noch keine gibt. */
 export function teamStats(matches: ScheduledMatch[]): TeamStats | null {
   const played = matches.flatMap((x) =>
-    x.finished && x.homeSide.team && x.awaySide.team
+    x.finished && !x.penalties && x.homeSide.team && x.awaySide.team
       ? [{ nr: x.nr, home: x.homeSide.team, away: x.awaySide.team, hg: x.homeGoals ?? 0, ag: x.awayGoals ?? 0 }]
       : []);
   if (played.length === 0) return null;

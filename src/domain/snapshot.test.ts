@@ -41,6 +41,13 @@ describe('buildSnapshot', () => {
     expect(buildSnapshot(data([match(1, 'X', 'Y')]), [], new Date(2026, 10, 14, 13, 0).getTime()).delay).toBe(0);
   });
 
+  it('zeigt keinen Verzug, wenn ein späteres Spiel schon ein Ergebnis hat oder nicht Turniertag ist', () => {
+    const skipped = data([match(1, 'X', 'Y'), match(2, 'X', 'Y', [1, 0])]);
+    expect(buildSnapshot(skipped, [], new Date(2026, 10, 14, 16, 0).getTime()).delay).toBe(0);
+    const d = data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]);
+    expect(buildSnapshot(d, [], new Date(2026, 10, 15, 14, 34).getTime()).delay).toBe(0);
+  });
+
   it('übernimmt Tabellen und Endplatzierung aus den Daten', () => {
     const s = buildSnapshot(data([match(1, 'X', 'Y', [1, 0])], ['X', 'Y']));
     expect(s.tables[0].rows.map((r) => r.team)).toEqual(['X', 'Y']);

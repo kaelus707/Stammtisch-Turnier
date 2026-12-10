@@ -105,7 +105,7 @@ function parseMatches(rows: Row[], teams: Team[], w: string[]): ResolvedMatch[] 
     };
     const homeGoals = goals(r['Tore A']);
     const awayGoals = goals(r['Tore B']);
-    const penalties = ['x', 'ja', 'j', '1', 'true', 'wahr'].includes((r['n.N.'] ?? '').toLowerCase());
+    const penalties = ['x', 'ja', 'j', '1', '1.0', 'true', 'wahr'].includes((r['n.N.'] ?? '').toLowerCase());
     if (penalties && group) w.push(`Spiel ${nr}: „n.N.“ gilt nur für K.-o.-Spiele, ignoriert.`);
     const homeSide = side(home);
     const awaySide = side(away);

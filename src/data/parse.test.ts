@@ -81,6 +81,7 @@ describe('parseTournament', () => {
       ['3', 'Halbfinale', '', 'Halbfinale 1', '', 'Rot', '', 'Gelb', '6', '5', 'Rot', '', '', k]]);
     const run = (g: string, k: string) => parseTournament({ ...base(), Spielplan: plan(g, k) });
     expect(run('', ' X ').data.matches.map((x) => x.penalties)).toEqual([false, true]);
+    expect(run('', '1.0').data.matches[1].penalties).toBe(true);
     expect(run('', '').data.matches[1].penalties).toBe(false);
     expect(run('', '').warnings).toEqual([]);
     const r = run('x', '');

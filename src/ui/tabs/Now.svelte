@@ -1,9 +1,9 @@
 <script lang="ts">
+  import { restLabel } from '../../domain/rest';
   import { DELAY_SHOW_MIN, formatTime } from '../../domain/schedule';
   import type { Snapshot } from '../../domain/types';
   import MatchCard from '../components/MatchCard.svelte';
   import RestList from '../components/RestList.svelte';
-  import { restLabel } from '../../domain/rest';
   import { myTeam } from '../myTeam.svelte';
 
   let { snapshot, onShowFinal }: { snapshot: Snapshot; onShowFinal: () => void } = $props();
@@ -13,7 +13,7 @@
   const mineVisible = $derived(
     [live, ...next].some((m) => m && (m.homeSide.team === myTeam.name || m.awaySide.team === myTeam.name)),
   );
-  const last =$derived(snapshot.lastIndex === null ? null : snapshot.matches[snapshot.lastIndex]);
+  const last = $derived(snapshot.lastIndex === null ? null : snapshot.matches[snapshot.lastIndex]);
 </script>
 
 {#if snapshot.matches.length === 0}

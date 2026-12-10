@@ -109,7 +109,7 @@
 </header>
 
 {#if failed && snapshot && loadedAt !== null}
-  <div class="banner" role="status">Offline – Daten von {clock(loadedAt)} Uhr</div>
+  <div class="banner" role="status">Offline – Daten {new Date(loadedAt).toDateString() === new Date().toDateString() ? 'von' : `vom ${new Date(loadedAt).toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}`} {clock(loadedAt)} Uhr</div>
 {/if}
 {/if}
 

@@ -21,6 +21,10 @@ describe('teamStats', () => {
     expect(s.avgGoals).toBe(2.7);
   });
 
+  it('ignoriert Spiele mit Neunmeterschießen (Ergebnis enthält die Neunmeter)', () => {
+    expect(teamStats([{ ...g(0, 'A', 'B', 6, 5), penalties: true }])).toBeNull();
+  });
+
   it('listet Gleichstände alphabetisch', () => {
     const s = teamStats([g(0, 'Ö', 'B', 2, 2), g(1, 'A', 'Z', 2, 2)])!;
     expect(s.mostGoals.teams).toEqual(['A', 'B', 'Ö', 'Z']);

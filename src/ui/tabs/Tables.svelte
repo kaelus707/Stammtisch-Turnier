@@ -16,5 +16,5 @@
 <Rules settings={snapshot.settings} />
 
 <style>
-  .tables { display: grid; gap: 12px; margin-top: 16px; }
+  .tables { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 16px; }
 </style>
