@@ -13,7 +13,7 @@ Live-Seite fürs Stammtischturnier: https://kaelus707.github.io/Stammtisch-Turni
 
 Blattnamen und Spaltenüberschriften nicht ändern.
 
-- Ergebnisse nur im Blatt `Spielplan` in die gelben Spalten `Tore A` und `Tore B` eintragen, zwei Zahlen in zwei Zellen (nie `6:5` in eine Zelle – Google Tabellen macht daraus eine Uhrzeit). K.-o.-Spiele mit Neunmeterschießen als Gesamtergebnis inklusive Neunmeter, z. B. `6` und `5`.
+- Ergebnisse nur im Blatt `Spielplan` in die gelben Spalten `Tore A` und `Tore B` eintragen, zwei Zahlen in zwei Zellen (nie `6:5` in eine Zelle – Google Tabellen macht daraus eine Uhrzeit). K.-o.-Spiele mit Neunmeterschießen als Gesamtergebnis inklusive Neunmeter, z. B. `6` und `5`. Wurde das Spiel im Neunmeterschießen entschieden, trägst Du in der gelben Spalte `n.N.` ein `x` ein.
 - Teamnamen stehen im Blatt `Teams` in der Spalte `Team`, ein Los bei Bedarf in `Los`. `Code` und `Gruppe` nicht ändern.
 - Alles andere rechnet die Tabelle selbst: Gruppen A/B, K.-o.-Paarungen, Turnierbaum und Endplatzierung. Die Webseite zeigt es nur an. Graue Rechenhilfe und Formelzellen nicht überschreiben.
 

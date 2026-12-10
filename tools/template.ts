@@ -40,7 +40,7 @@ function side(s: PlanSide): [string | ExcelJS.CellFormulaValue, string | null] {
 function planSheet(wb: ExcelJS.Workbook) {
   const plan = sheet(wb, 'Spielplan', [
     ['Nr.', 5], ['Phase', 16], ['Zeit', 7], ['Runde', 18], ['Code A', 8], ['Team A', 26], ['Code B', 8], ['Team B', 26],
-    ['Tore A', 7], ['Tore B', 7], ['Sieger', 26], ['Sieger-Code', 11], ['Verlierer-Code', 13],
+    ['Tore A', 7], ['Tore B', 7], ['Sieger', 26], ['Sieger-Code', 11], ['Verlierer-Code', 13], ['n.N.', 6],
   ]);
   for (const [k, x] of ROWS.entries()) {
     const r = k + 2;
@@ -59,6 +59,7 @@ function planSheet(wb: ExcelJS.Workbook) {
     ]);
     row.getCell(9).fill = INPUT;
     row.getCell(10).fill = INPUT;
+    if (x.phase !== 'Gruppenphase') row.getCell(14).fill = INPUT;
   }
   plan.getColumn(12).hidden = true;
   plan.getColumn(13).hidden = true;

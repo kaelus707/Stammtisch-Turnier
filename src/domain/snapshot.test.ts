@@ -4,7 +4,7 @@ import { buildSnapshot } from './snapshot';
 import type { ResolvedMatch, TournamentData } from './types';
 
 const match = (nr: number, home: string, away: string, score?: [number, number], extra: Partial<ResolvedMatch> = {}): ResolvedMatch => ({
-  nr, round: 'Test', group: null, home, away, homeGoals: score?.[0] ?? null, awayGoals: score?.[1] ?? null,
+  nr, round: 'Test', group: null, home, away, homeGoals: score?.[0] ?? null, awayGoals: score?.[1] ?? null, penalties: false,
   homeSide: { team: home, label: home }, awaySide: { team: away, label: away }, winner: null, loser: null, undecided: false,
   ...extra,
 });

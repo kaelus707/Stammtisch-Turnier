@@ -24,6 +24,8 @@ export interface Match {
   away: string;
   homeGoals: number | null;
   awayGoals: number | null;
+  /** K.-o.-Spiel im Neunmeterschießen entschieden (Ergebnis inkl. Neunmeter) */
+  penalties: boolean;
 }
 
 export interface TournamentData {

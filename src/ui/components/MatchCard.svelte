@@ -22,6 +22,7 @@
     <span class="score num">{match.finished ? `${match.homeGoals}:${match.awayGoals}` : '–'}</span>
     <span class="team away" class:pending={!match.awaySide.team} class:winner={match.winner !== null && match.winner === match.awaySide.team}>{match.awaySide.label}</span>
   </div>
+  {#if match.penalties && match.finished}<p class="pen num">n. N.</p>{/if}
   {#if match.undecided}<p class="hint">Unentschieden – Sieger unbestimmt</p>{/if}
 </article>
 
@@ -41,5 +42,6 @@
   .winner { color: var(--text); }
   .score { min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 800; }
   .live .score { font-size: 1.5rem; }
+  .pen { margin: 2px 0 0; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); }
   .hint { margin: 8px 0 0; font-size: 0.8rem; color: var(--accent-text); }
 </style>
