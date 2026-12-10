@@ -40,7 +40,7 @@
 
 <div class="stack">
   {#each shown as x (x.nr)}
-    <MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} />
+    <MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} delay={snapshot.delay} />
   {/each}
 </div>
 

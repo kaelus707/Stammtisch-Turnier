@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { formatTime } from '../../domain/schedule';
+  import { DELAY_SHOW_MIN, formatTime } from '../../domain/schedule';
   import type { Snapshot } from '../../domain/types';
   import MatchCard from '../components/MatchCard.svelte';
   import RestList from '../components/RestList.svelte';
@@ -21,6 +21,7 @@
   </section>
 {:else if live}
   <h2 class="section-title">Jetzt</h2>
+  {#if snapshot.delay >= DELAY_SHOW_MIN}<p class="delay num">ca. {snapshot.delay} Min. Verzug</p>{/if}
   <MatchCard match={live} live />
 {:else}
   <section class="card champion">
@@ -33,7 +34,7 @@
 {#if next.length}
   <h2 class="section-title">{snapshot.started ? 'Als Nächstes' : 'Erste Spiele'}</h2>
   <div class="stack">
-    {#each next as x (x.nr)}<MatchCard match={x} />{/each}
+    {#each next as x (x.nr)}<MatchCard match={x} delay={snapshot.delay} />{/each}
   </div>
 {/if}
 
@@ -49,6 +50,7 @@
 {/if}
 
 <style>
+  .delay { margin: -4px 0 8px; font-size: 0.85rem; color: var(--accent-text); }
   .empty { text-align: center; margin-top: 48px; }
   .champion {
     margin-top: 16px;

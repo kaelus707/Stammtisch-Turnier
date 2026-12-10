@@ -1,5 +1,5 @@
 import { restOverview } from './rest';
-import { findLast, findLive, findNext, plannedStart, sortByNr, startTimestamp } from './schedule';
+import { delayMinutes, findLast, findLive, findNext, plannedStart, sortByNr, startTimestamp } from './schedule';
 import type { ScheduledMatch, Snapshot, TournamentData } from './types';
 import { isFinished } from './types';
 
@@ -16,12 +16,17 @@ export function buildSnapshot(data: TournamentData, parseWarnings: string[] = []
   const startsAt = startTimestamp(data.settings);
   // Vor dem ersten Ergebnis und vor der Startzeit läuft noch nichts
   const started = lastIndex !== null || startsAt === null || now >= startsAt;
+  const d = new Date(now);
+  const delay = started && liveIndex !== null
+    ? delayMinutes(matches[liveIndex].startMinutes, data.settings.matchMinutes, d.getHours() * 60 + d.getMinutes())
+    : 0;
   return {
     settings: data.settings,
     tables: data.tables,
     matches,
     liveIndex,
     started,
+    delay,
     nextIndices: started ? findNext(matches, liveIndex) : [0, 1].filter((i) => i < matches.length),
     lastIndex,
     rest: restOverview(data.teams, matches, liveIndex, ranking),

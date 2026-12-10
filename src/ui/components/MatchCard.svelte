@@ -1,10 +1,13 @@
 <script lang="ts">
-  import { formatTime } from '../../domain/schedule';
+  import { DELAY_SHOW_MIN, formatTime } from '../../domain/schedule';
   import type { ScheduledMatch } from '../../domain/types';
   import LiveBadge from './LiveBadge.svelte';
 
-  let { match, live = false }: { match: ScheduledMatch; live?: boolean } = $props();
-  const time = $derived(match.startMinutes === null ? null : `${formatTime(match.startMinutes)} Uhr`);
+  let { match, live = false, delay = 0 }: { match: ScheduledMatch; live?: boolean; delay?: number } = $props();
+  const late = $derived(delay >= DELAY_SHOW_MIN && !live && !match.finished && match.startMinutes !== null);
+  const time = $derived(
+    match.startMinutes === null ? null : `${late ? '~' : ''}${formatTime(match.startMinutes + (late ? delay : 0))} Uhr`,
+  );
 </script>
 
 <article class="card match" class:live class:done={match.finished && !live}>
@@ -12,6 +15,7 @@
     {#if live}<LiveBadge />{/if}
     <span><span class="nr">Spiel {match.nr}</span> · {match.round}</span>
     {#if time}<span class="time num">{live ? `Spielstart geplant: ${time}` : time}</span>{/if}
+    {#if late}<span class="planned num">geplant {formatTime(match.startMinutes)}</span>{/if}
   </div>
   <div class="teams">
     <span class="team home" class:pending={!match.homeSide.team} class:winner={match.winner !== null && match.winner === match.homeSide.team}>{match.homeSide.label}</span>
@@ -28,6 +32,7 @@
   .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 0.78rem; color: var(--text-muted); }
   .nr { color: #fff; }
   .time { margin-left: auto; color: var(--accent-text); }
+  .planned { font-size: 0.7rem; }
   .teams { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; margin-top: 10px; }
   .team { font-size: clamp(0.875rem, 3.9vw, 1rem); font-weight: 700; overflow-wrap: break-word; hyphens: auto; min-width: 0; }
   .home { text-align: right; }

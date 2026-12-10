@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { m, settings } from './fixtures';
-import { findLast, findLive, findNext, formatTime, plannedStart, sortByNr, startTimestamp } from './schedule';
+import { findLast, findLive, findNext, delayMinutes, formatTime, plannedStart, sortByNr, startTimestamp } from './schedule';
 
 describe('schedule', () => {
   it('sortiert nach Nr.', () => {
@@ -48,5 +48,16 @@ describe('startTimestamp', () => {
     expect(startTimestamp(settings({ date: '' }))).toBeNull();
     expect(startTimestamp(settings({ date: '2027-01-02' }))).toBeNull();
     expect(startTimestamp(settings({ startMinutes: null }))).toBeNull();
+  });
+});
+
+describe('delayMinutes', () => {
+  it('ist 0 pünktlich, sonst die Minuten nach dem geplanten Spielende', () => {
+    expect(delayMinutes(840, 10, 849)).toBe(0);
+    expect(delayMinutes(840, 10, 862)).toBe(12);
+  });
+  it('ist 0 ohne Startzeit oder Spieldauer', () => {
+    expect(delayMinutes(null, 10, 900)).toBe(0);
+    expect(delayMinutes(840, null, 900)).toBe(0);
   });
 });

@@ -33,6 +33,14 @@ describe('buildSnapshot', () => {
     expect(buildSnapshot(data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]), [], before).started).toBe(true);
   });
 
+  it('berechnet den Verzug nur bei laufendem, überzogenem Spiel', () => {
+    const d = data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]);
+    expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 11).getTime()).delay).toBe(0);
+    // Spiel 2: geplant 14:12-14:22, um 14:34 sind es 12 Minuten
+    expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 34).getTime()).delay).toBe(12);
+    expect(buildSnapshot(data([match(1, 'X', 'Y')]), [], new Date(2026, 10, 14, 13, 0).getTime()).delay).toBe(0);
+  });
+
   it('übernimmt Tabellen und Endplatzierung aus den Daten', () => {
     const s = buildSnapshot(data([match(1, 'X', 'Y', [1, 0])], ['X', 'Y']));
     expect(s.tables[0].rows.map((r) => r.team)).toEqual(['X', 'Y']);

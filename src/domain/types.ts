@@ -101,6 +101,8 @@ export interface Snapshot {
   liveIndex: number | null;
   /** false vor Startzeit und erstem Ergebnis: dann ist kein Spiel live */
   started: boolean;
+  /** Minuten Verzug gegenüber Plan (0, wenn nichts läuft oder pünktlich) */
+  delay: number;
   nextIndices: number[];
   lastIndex: number | null;
   rest: RestEntry[];

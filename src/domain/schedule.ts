@@ -15,6 +15,14 @@ export function startTimestamp(s: Settings): number | null {
   return new Date(Number(d[3]), Number(d[2]) - 1, Number(d[1]), 0, s.startMinutes).getTime();
 }
 
+export const DELAY_SHOW_MIN = 5;
+
+/** Minuten, die das laufende Spiel laut Plan schon zu Ende sein müsste (mindestens so weit hinterher) */
+export function delayMinutes(liveStart: number | null, matchMinutes: number | null, nowMinutes: number): number {
+  if (liveStart === null || matchMinutes === null) return 0;
+  return Math.max(0, Math.floor(nowMinutes - (liveStart + matchMinutes)));
+}
+
 export function formatTime(min: number | null): string {
   if (min === null) return '–';
   const t = ((min % 1440) + 1440) % 1440;
