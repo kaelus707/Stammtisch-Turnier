@@ -4,13 +4,17 @@
   import type { Snapshot } from '../../domain/types';
   import { clock } from '../format';
   import MatchCard from '../components/MatchCard.svelte';
-  import Final from './Final.svelte';
-  import Tables from './Tables.svelte';
+  import StandingsTable from '../components/StandingsTable.svelte';
 
   let { snapshot, loadedAt, failed }: { snapshot: Snapshot; loadedAt: number | null; failed: boolean } = $props();
   const live = $derived(!snapshot.started || snapshot.liveIndex === null ? null : snapshot.matches[snapshot.liveIndex]);
   const next = $derived(snapshot.nextIndices.map((i) => snapshot.matches[i]));
   const finalRound = $derived(snapshot.tables.length > 0 && snapshot.tables.every((t) => t.complete));
+  const koCards = $derived(
+    ['Halbfinale 1', 'Halbfinale 2', 'Spiel um Platz 3', 'Finale']
+      .map((r) => snapshot.matches.find((x) => x.group === null && x.round === r))
+      .filter((x) => x !== undefined),
+  );
   let now = $state(Date.now());
 
   onMount(() => {
@@ -60,7 +64,23 @@
       {/if}
     </div>
     <div class="right">
-      {#if finalRound}<Final {snapshot} />{:else}<Tables {snapshot} />{/if}
+      {#if finalRound}
+        {#if snapshot.liveIndex === null && snapshot.matches.length > 0}
+          <h2 class="section-title">Endstand</h2>
+          <ol class="card ranking">
+            {#each snapshot.ranking as team, i}
+              <li><span class="place num">{i + 1}.</span><span>{team ?? '–'}</span></li>
+            {/each}
+          </ol>
+        {/if}
+        <div class="stack">
+          {#each koCards as x (x.nr)}<MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} delay={snapshot.delay} />{/each}
+        </div>
+      {:else}
+        <div class="stack">
+          {#each snapshot.tables as t (t.group)}<StandingsTable table={t} />{/each}
+        </div>
+      {/if}
     </div>
   </div>
 </div>
@@ -73,6 +93,10 @@
   .delay { margin: -4px 0 8px; color: var(--accent-text); }
   .start { margin-top: 16px; text-align: center; }
   .big { margin: 4px 0; font-size: 1.6em; font-weight: 900; }
+  .ranking { list-style: none; margin: 0 0 16px; padding: 4px 16px; }
+  .ranking li { display: flex; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border); font-weight: 600; }
+  .ranking li:last-child { border-bottom: 0; }
+  .place { width: 2.2em; color: var(--text-muted); }
   @media (min-width: 900px) {
     .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 2em; }
   }
