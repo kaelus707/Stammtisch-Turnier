@@ -1,0 +1,10 @@
+{
+  "name": "Stammtischturnier",
+  "short_name": "Turnier",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101012",
+  "theme_color": "#101012",
+  "icons": [{ "src": "logo.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

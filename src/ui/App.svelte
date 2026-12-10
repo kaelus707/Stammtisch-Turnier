@@ -1,7 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { loadCache, saveCache } from '../data/cache';
   import { REFRESH_MS, SHEET_ID } from '../data/config';
-  import { parseTournament } from '../data/parse';
+  import { parseTournament, type RawSheets } from '../data/parse';
   import { fetchSheets } from '../data/sheets';
   import { buildSnapshot } from '../domain/snapshot';
   import type { Snapshot } from '../domain/types';
@@ -33,14 +34,20 @@
   let failed = $state(false);
   let loading = $state(false);
 
+  function apply(raw: RawSheets, at: number) {
+    const { data, warnings } = parseTournament(raw);
+    snapshot = buildSnapshot(data, warnings);
+    loadedAt = at;
+  }
+
   async function refresh() {
     if (loading) return;
     loading = true;
     try {
       const raw = await fetchSheets(SHEET_ID, import.meta.env.BASE_URL);
-      const { data, warnings } = parseTournament(raw);
-      snapshot = buildSnapshot(data, warnings);
-      loadedAt = Date.now();
+      const at = Date.now();
+      apply(raw, at);
+      saveCache(raw, at);
       failed = false;
     } catch (e) {
       console.error(e);
@@ -57,6 +64,15 @@
   }
 
   onMount(() => {
+    // letzten Stand sofort zeigen, bis der Abruf fertig ist
+    const cached = loadCache();
+    if (cached) {
+      try {
+        apply(cached.raw, cached.loadedAt);
+      } catch (e) {
+        console.error(e);
+      }
+    }
     refresh();
     const poll = setInterval(refresh, REFRESH_MS);
     const onVisible = () => {
