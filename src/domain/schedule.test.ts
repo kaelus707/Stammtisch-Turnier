@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { m, settings } from './fixtures';
-import { findLast, findLive, findNext, formatTime, plannedStart, sortByNr } from './schedule';
+import { findLast, findLive, findNext, formatTime, plannedStart, sortByNr, startTimestamp } from './schedule';
 
 describe('schedule', () => {
   it('sortiert nach Nr.', () => {
@@ -39,5 +39,14 @@ describe('schedule', () => {
     expect(findLive(ms)).toBeNull();
     expect(findNext(ms, null)).toEqual([]);
     expect(findLast([m(1, 'a', 'b')])).toBeNull();
+  });
+});
+
+describe('startTimestamp', () => {
+  it('kombiniert Datum und Startzeit, null bei fehlendem oder ungültigem Datum', () => {
+    expect(startTimestamp(settings({ date: '2.1.2027', startMinutes: 9 * 60 + 30 }))).toBe(new Date(2027, 0, 2, 9, 30).getTime());
+    expect(startTimestamp(settings({ date: '' }))).toBeNull();
+    expect(startTimestamp(settings({ date: '2027-01-02' }))).toBeNull();
+    expect(startTimestamp(settings({ startMinutes: null }))).toBeNull();
   });
 });

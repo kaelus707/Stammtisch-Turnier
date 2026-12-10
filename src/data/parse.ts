@@ -1,7 +1,7 @@
 import Papa from 'papaparse';
-import type { Group, GroupTable, Player, ResolvedMatch, Settings, Side, StandingRow, Team, TournamentData } from '../domain/types';
+import type { Group, GroupTable, ResolvedMatch, Settings, Side, StandingRow, Team, TournamentData } from '../domain/types';
 
-export const SHEET_NAMES = ['Einstellungen', 'Teams', 'Spielplan', 'Spieler', 'Gruppe A', 'Gruppe B', 'Endplatzierung'] as const;
+export const SHEET_NAMES = ['Einstellungen', 'Teams', 'Spielplan', 'Gruppe A', 'Gruppe B', 'Endplatzierung'] as const;
 export type SheetName = (typeof SHEET_NAMES)[number];
 export type RawSheets = Record<SheetName, string>;
 
@@ -143,22 +143,6 @@ function parseRanking(rows: Row[]): (string | null)[] {
   return Array.from(ranking, (t) => t ?? null);
 }
 
-function parsePlayers(rows: Row[], teams: Team[], w: string[]): Player[] {
-  const players: Player[] = [];
-  for (const r of rows) {
-    if (!r['Name']) continue;
-    // Datenschutz: echte Namen bleiben im Sheet, die Seite zeigt nur die laufende Nummer (stabil nach Zeilenreihenfolge)
-    const name = `Spieler ${players.length + 1}`;
-    const team = r['Team'];
-    if (team && !teams.some((t) => t.name === team)) w.push(`Spieler „${name}“: Team „${team}“ ist unbekannt.`);
-    const raw = r['Tore'];
-    const goals = raw === '' ? 0 : int(raw);
-    if (goals === null) w.push(`Spieler „${name}“: Tore „${raw}“ ungültig, zähle 0.`);
-    players.push({ name, team, goals: goals ?? 0 });
-  }
-  return players;
-}
-
 export function parseTournament(raw: RawSheets): { data: TournamentData; warnings: string[] } {
   const w: string[] = [];
   const settings = parseSettings(table(raw.Einstellungen, 'Einstellungen', ['Feld', 'Wert'], w), w);
@@ -166,9 +150,8 @@ export function parseTournament(raw: RawSheets): { data: TournamentData; warning
   const matches = parseMatches(
     table(raw.Spielplan, 'Spielplan', ['Nr.', 'Runde', 'Team A', 'Team B', 'Tore A', 'Tore B', 'Sieger'], w), teams, w,
   );
-  const players = parsePlayers(table(raw.Spieler, 'Spieler', ['Name', 'Team', 'Tore'], w), teams, w);
   const groupCols = ['Platz', 'Team', 'Sp', 'S', 'U', 'N', 'Tore', 'Gegentore', 'Diff', 'Pkt', 'Hinweis'];
   const tables = (['A', 'B'] as const).map((g) => parseGroup(table(raw[`Gruppe ${g}`], `Gruppe ${g}`, groupCols, w), g, w));
   const ranking = parseRanking(table(raw.Endplatzierung, 'Endplatzierung', ['Platz', 'Team'], w));
-  return { data: { settings, teams, matches, players, tables, ranking }, warnings: w };
+  return { data: { settings, teams, matches, tables, ranking }, warnings: w };
 }

@@ -211,9 +211,6 @@ export function buildWorkbook(): ExcelJS.Workbook {
   treeSheet(wb);
   rankingSheet(wb);
 
-  const players = sheet(wb, 'Spieler', [['Name', 24], ['Team', 24], ['Tore', 6]]);
-  players.addRow(['Max Mustermann', 'Team A1', 0]);
-
   return wb;
 }
 

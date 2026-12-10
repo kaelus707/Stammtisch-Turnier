@@ -28,8 +28,8 @@ describe('fetchSheets', () => {
       return new Response(`csv:${url.split('/').pop()}`);
     }) as typeof fetch;
     const raw = await fetchSheets('', '/', fake);
-    expect(raw.Spieler).toBe('csv:Spieler.csv');
-    expect(calls).toHaveLength(7);
+    expect(raw.Spielplan).toBe('csv:Spielplan.csv');
+    expect(calls).toHaveLength(6);
     expect(calls[0][1]?.cache).toBe('no-store');
     expect(calls[0][1]?.signal).toBeInstanceOf(AbortSignal);
   });

@@ -8,8 +8,8 @@ Live-Seite fürs Stammtischturnier: https://kaelus707.github.io/Stammtisch-Turni
    (Datei → Als Google Tabellen speichern).
 2. Freigeben → „Jeder mit dem Link“ → **Betrachter**.
 3. Die ID aus der Adresse (`/d/<ID>/edit`) in `src/data/config.ts` bei `SHEET_ID` eintragen und pushen.
-4. Am Turniertag nur noch Teams, Ergebnisse und Torschützen eintragen.
-   Die Seite aktualisiert sich alle 30 Sekunden selbst.
+4. Am Turniertag nur noch Teams und Ergebnisse eintragen.
+   Die Seite aktualisiert sich jede Minute selbst.
 
 Blattnamen und Spaltenüberschriften nicht ändern.
 
