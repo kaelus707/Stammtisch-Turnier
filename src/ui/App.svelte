@@ -11,8 +11,10 @@
   import Now from './tabs/Now.svelte';
   import Schedule from './tabs/Schedule.svelte';
   import Tables from './tabs/Tables.svelte';
+  import Tv from './tabs/Tv.svelte';
 
-  type TabId = 'now' | 'schedule' | 'tables' | 'final';
+  type TabId = 'now' | 'schedule' | 'tables' | 'final' | 'tv';
+  // 'tv' ist nur per #tv erreichbar und steht nicht in der Leiste
   const TABS: { id: TabId; label: string; icon: string }[] = [
     { id: 'now', label: 'Jetzt', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>' },
     { id: 'schedule', label: 'Spielplan', icon: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>' },
@@ -23,7 +25,7 @@
   // Tab steht im Hash der Adresse, damit Neuladen auf derselben Seite landet
   function fromHash(): TabId {
     const id = location.hash.slice(1) as TabId;
-    return TABS.some((t) => t.id === id) ? id : 'now';
+    return id === 'tv' || TABS.some((t) => t.id === id) ? id : 'now';
   }
   let tab = $state<TabId>(fromHash());
   let snapshot = $state<Snapshot | null>(null);
@@ -76,6 +78,7 @@
   });
 </script>
 
+{#if tab !== 'tv'}
 <header class="top">
   <img src={`${import.meta.env.BASE_URL}logo.svg`} alt="Stammtischturnier" width="44" height="44" />
   <div class="title">
@@ -92,11 +95,14 @@
 {#if failed && snapshot && loadedAt !== null}
   <div class="banner" role="status">Offline – Daten von {clock(loadedAt)} Uhr</div>
 {/if}
+{/if}
 
-<main>
+<main class:tv={tab === 'tv'}>
   {#if snapshot}
     {#if snapshot.warnings.length}<WarningBox warnings={snapshot.warnings} />{/if}
-    {#if tab === 'now'}
+    {#if tab === 'tv'}
+      <Tv {snapshot} {loadedAt} {failed} />
+    {:else if tab === 'now'}
       <Now {snapshot} onShowFinal={() => show('final')} />
     {:else if tab === 'schedule'}
       <Schedule {snapshot} />
@@ -113,9 +119,10 @@
   {:else}
     <p class="muted loading">Lade Turnierdaten …</p>
   {/if}
-  <p class="legal"><a href={`${import.meta.env.BASE_URL}datenschutz.html`}>Datenschutz</a></p>
+  {#if tab !== 'tv'}<p class="legal"><a href={`${import.meta.env.BASE_URL}datenschutz.html`}>Datenschutz</a></p>{/if}
 </main>
 
+{#if tab !== 'tv'}
 <nav class="tabs" aria-label="Bereiche">
   {#each TABS as t (t.id)}
     <button class:active={tab === t.id} aria-current={tab === t.id ? 'page' : undefined} onclick={() => show(t.id)}>
@@ -124,6 +131,7 @@
     </button>
   {/each}
 </nav>
+{/if}
 
 <style>
   .top {
@@ -172,6 +180,7 @@
     margin: 0 auto;
     padding: 4px 16px calc(var(--nav-h) + 24px + env(safe-area-inset-bottom));
   }
+  main.tv { max-width: none; padding-bottom: 16px; }
   .loading { text-align: center; margin-top: 48px; }
   .legal { margin: 32px 0 0; text-align: center; font-size: 0.8rem; }
   .legal a { color: var(--text-muted); }
