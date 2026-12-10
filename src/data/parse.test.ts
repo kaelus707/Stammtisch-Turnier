@@ -102,8 +102,7 @@ describe('parseTournament', () => {
   });
 
   it('liest den optionalen Ort', () => {
-    const raw = { ...base(), Einstellungen: base().Einstellungen + '
-"Ort","Vereinsheim"' };
+    const raw = { ...base(), Einstellungen: base().Einstellungen + '\n"Ort","Vereinsheim"' };
     const { data, warnings } = parseTournament(raw);
     expect(data.settings.place).toBe('Vereinsheim');
     expect(warnings).toEqual([]);
