@@ -33,11 +33,6 @@ const base = (): RawSheets => ({
     ['2', 'Gruppenphase', '14:12', 'Gruppe B', 'B1', 'Grün', 'B2', 'Gelb', '', '', '', '', ''],
     ['3', 'Halbfinale', '14:24', 'Halbfinale 1', 'A1', 'Rot', '', '2. Gr. B', '', '', '', '', ''],
   ]),
-  Spieler: csv([
-    ['Name', 'Team', 'Tore'],
-    ['Max', 'Rot', '2'],
-    ['Moritz', 'Blau', ''],
-  ]),
   'Gruppe A': groupCsv('A', ['Rot', 'Blau']),
   'Gruppe B': groupCsv('B', ['Grün', 'Gelb']),
   Endplatzierung: csv([['Platz', 'Team', 'Gruppe', 'Herkunft'], ['1', 'Rot', 'A', 'Sieger Finale'], ['2', '', '', 'Verlierer Finale']]),
@@ -69,10 +64,6 @@ describe('parseTournament', () => {
       ],
     });
     expect(data.ranking).toEqual(['Rot', null]);
-    expect(data.players).toEqual([
-      { name: 'Spieler 1', team: 'Rot', goals: 2 },
-      { name: 'Spieler 2', team: 'Blau', goals: 0 },
-    ]);
   });
 
   it('übernimmt „Los ausstehend“ und erkennt unvollständige Gruppen', () => {
@@ -161,8 +152,8 @@ describe('parseTournament', () => {
   });
 
   it('warnt bei leerem Blatt', () => {
-    const { warnings } = parseTournament({ ...base(), Spieler: '' });
-    expect(warnings).toContain('Blatt „Spieler“ ist leer.');
+    const { warnings } = parseTournament({ ...base(), Endplatzierung: '' });
+    expect(warnings).toContain('Blatt „Endplatzierung“ ist leer.');
   });
 
   it('parst die Demo-Dateien ohne Warnungen', () => {
@@ -175,14 +166,5 @@ describe('parseTournament', () => {
     expect(data.matches.filter((m) => m.homeGoals !== null && m.awayGoals !== null)).toHaveLength(11);
     expect(data.tables.map((t) => t.rows.length)).toEqual([5, 5]);
     expect(data.ranking).toEqual(Array(10).fill(null));
-  });
-});
-
-describe('Spielernamen maskieren', () => {
-  it('zeigt nur „Spieler n“ nach Zeilenreihenfolge, auch in Warnungen', () => {
-    const raw = { ...base(), Spieler: csv([['Name', 'Team', 'Tore'], ['Max Muster', 'Rot', '2'], ['', '', ''], ['Moritz', 'Unbekannt', 'x']]) };
-    const { data, warnings } = parseTournament(raw);
-    expect(data.players.map((p) => p.name)).toEqual(['Spieler 1', 'Spieler 2']);
-    expect(warnings.join('\n')).not.toMatch(/Max|Moritz/);
   });
 });

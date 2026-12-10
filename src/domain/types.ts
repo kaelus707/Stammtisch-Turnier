@@ -26,18 +26,11 @@ export interface Match {
   awayGoals: number | null;
 }
 
-export interface Player {
-  name: string;
-  team: string;
-  goals: number;
-}
-
 export interface TournamentData {
   settings: Settings;
   teams: Team[];
   /** von der Tabelle fertig aufgelöst */
   matches: ResolvedMatch[];
-  players: Player[];
   tables: GroupTable[];
   /** Index 0 = Platz 1; null = noch offen */
   ranking: (string | null)[];
@@ -101,22 +94,16 @@ export interface RestEntry {
   place: number | null;
 }
 
-export interface ScorerRow {
-  rank: number;
-  name: string;
-  team: string;
-  goals: number;
-}
-
 export interface Snapshot {
   settings: Settings;
   tables: GroupTable[];
   matches: ScheduledMatch[];
   liveIndex: number | null;
+  /** false vor Startzeit und erstem Ergebnis: dann ist kein Spiel live */
+  started: boolean;
   nextIndices: number[];
   lastIndex: number | null;
   rest: RestEntry[];
-  scorers: ScorerRow[];
   /** Index 0 = Platz 1; null = noch offen */
   ranking: (string | null)[];
   champion: string | null;

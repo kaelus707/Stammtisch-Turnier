@@ -25,21 +25,21 @@
 {#if placements.length}
   <h2 class="section-title">Platzierungsspiele</h2>
   <div class="stack">
-    {#each placements as x (x.nr)}<MatchCard match={x} live={x.index === snapshot.liveIndex} />{/each}
+    {#each placements as x (x.nr)}<MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} />{/each}
   </div>
 {/if}
 
 {#if semis.length}
   <h2 class="section-title">Halbfinale</h2>
   <div class="stack">
-    {#each semis as x (x.nr)}<MatchCard match={x} live={x.index === snapshot.liveIndex} />{/each}
+    {#each semis as x (x.nr)}<MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} />{/each}
   </div>
 {/if}
 
 {#if finals.length}
   <h2 class="section-title">Platz 3 und Finale</h2>
   <div class="stack">
-    {#each finals as x (x.nr)}<MatchCard match={x} live={x.index === snapshot.liveIndex} />{/each}
+    {#each finals as x (x.nr)}<MatchCard match={x} live={snapshot.started && x.index === snapshot.liveIndex} />{/each}
   </div>
 {/if}
 

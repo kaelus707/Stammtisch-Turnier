@@ -8,6 +8,13 @@ export function plannedStart(index: number, s: Settings): number | null {
   return s.startMinutes + index * (s.matchMinutes + s.breakMinutes);
 }
 
+/** Turnierbeginn als Zeitstempel (Datum TT.MM.JJJJ + Startzeit, Ortszeit des Geräts); null, wenn eins fehlt */
+export function startTimestamp(s: Settings): number | null {
+  const d = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(s.date);
+  if (!d || s.startMinutes === null) return null;
+  return new Date(Number(d[3]), Number(d[2]) - 1, Number(d[1]), 0, s.startMinutes).getTime();
+}
+
 export function formatTime(min: number | null): string {
   if (min === null) return '–';
   const t = ((min % 1440) + 1440) % 1440;

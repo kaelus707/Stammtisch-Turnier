@@ -38,7 +38,7 @@ describe('buildWorkbook – Aufbau', () => {
 
   it('hat die Blätter in fester Reihenfolge', () => {
     expect(wb.worksheets.map((w) => w.name)).toEqual([
-      'Einstellungen', 'Teams', 'Spielplan', 'Gruppe A', 'Gruppe B', 'Turnierbaum', 'Endplatzierung', 'Spieler',
+      'Einstellungen', 'Teams', 'Spielplan', 'Gruppe A', 'Gruppe B', 'Turnierbaum', 'Endplatzierung',
     ]);
   });
 

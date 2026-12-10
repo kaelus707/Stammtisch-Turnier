@@ -18,7 +18,6 @@ describe('Demo-Daten', () => {
     expect(warnings).toEqual([]);
     const s = buildSnapshot(data, warnings);
     expect(data.teams).toHaveLength(10);
-    expect(data.players).toHaveLength(10);
     expect(s.matches).toHaveLength(27);
     expect(s.liveIndex).toBe(11);
     expect(s.matches[11]).toMatchObject({ nr: 12, startMinutes: 840 + 11 * 12 });

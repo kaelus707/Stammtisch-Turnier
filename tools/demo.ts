@@ -11,12 +11,6 @@ const TEAMS = [
 ];
 /** Ergebnisse der Spiele 1–11 (Spiel 12 läuft gerade) */
 const SCORES: [number, number][] = [[2, 1], [0, 0], [3, 2], [1, 2], [1, 1], [2, 0], [0, 2], [3, 1], [2, 2], [1, 0], [1, 0]];
-const PLAYERS: [string, string, number | null][] = [
-  ['Max Huber', 'FC Bierbauch', 3], ['Sepp Maier', 'Die Wadlbeißer', 3], ['Toni Gruber', 'Schützenverein', 3],
-  ['Flo Wimmer', 'Saaldorfer Buam', 2], ['Hans Berger', 'Feuerwehr', 2], ['Michi Schmid', 'Alte Herren', 2],
-  ['Basti Hofer', 'Trachtler', 2], ['Lukas Brandl', 'Kegelclub', 1], ['Andi Reiter', 'Stammtisch Mitte', 1],
-  ['Quirin Stadler', 'Burschenverein', null],
-];
 
 export function demoWorkbook(): ExcelJS.Workbook {
   const wb = buildWorkbook();
@@ -28,9 +22,6 @@ export function demoWorkbook(): ExcelJS.Workbook {
     plan.getCell(`I${k + 2}`).value = a;
     plan.getCell(`J${k + 2}`).value = b;
   });
-  const players = wb.getWorksheet('Spieler')!;
-  players.spliceRows(2, players.rowCount);
-  for (const p of PLAYERS) players.addRow(p);
   return wb;
 }
 

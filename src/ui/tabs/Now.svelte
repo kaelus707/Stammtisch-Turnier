@@ -1,10 +1,11 @@
 <script lang="ts">
+  import { formatTime } from '../../domain/schedule';
   import type { Snapshot } from '../../domain/types';
   import MatchCard from '../components/MatchCard.svelte';
   import RestList from '../components/RestList.svelte';
 
   let { snapshot, onShowFinal }: { snapshot: Snapshot; onShowFinal: () => void } = $props();
-  const live = $derived(snapshot.liveIndex === null ? null : snapshot.matches[snapshot.liveIndex]);
+  const live = $derived(!snapshot.started || snapshot.liveIndex === null ? null : snapshot.matches[snapshot.liveIndex]);
   const next = $derived(snapshot.nextIndices.map((i) => snapshot.matches[i]));
   const last = $derived(snapshot.lastIndex === null ? null : snapshot.matches[snapshot.lastIndex]);
 </script>
@@ -12,7 +13,13 @@
 {#if snapshot.matches.length === 0}
   <p class="muted empty">Keine Spiele gefunden.</p>
 {:else}
-{#if live}
+{#if !snapshot.started}
+  <section class="card champion">
+    <p class="muted">Turnierbeginn</p>
+    <p class="name">{snapshot.settings.date}</p>
+    <p class="when">{formatTime(snapshot.settings.startMinutes)} Uhr</p>
+  </section>
+{:else if live}
   <h2 class="section-title">Jetzt</h2>
   <MatchCard match={live} live />
 {:else}
@@ -24,7 +31,7 @@
 {/if}
 
 {#if next.length}
-  <h2 class="section-title">Als Nächstes</h2>
+  <h2 class="section-title">{snapshot.started ? 'Als Nächstes' : 'Erste Spiele'}</h2>
   <div class="stack">
     {#each next as x (x.nr)}<MatchCard match={x} />{/each}
   </div>
@@ -52,5 +59,6 @@
   }
   .champion .muted { color: rgba(255, 255, 255, 0.85); margin: 0; text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.8rem; }
   .name { font-size: 1.6rem; font-weight: 900; margin: 6px 0 18px; overflow-wrap: anywhere; }
+  .when { margin: 0; font-weight: 700; }
   .champion .btn { background: #fff; color: #7a0309; }
 </style>

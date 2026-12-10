@@ -10,16 +10,14 @@
   import Final from './tabs/Final.svelte';
   import Now from './tabs/Now.svelte';
   import Schedule from './tabs/Schedule.svelte';
-  import Scorers from './tabs/Scorers.svelte';
   import Tables from './tabs/Tables.svelte';
 
-  type TabId = 'now' | 'schedule' | 'tables' | 'final' | 'scorers';
+  type TabId = 'now' | 'schedule' | 'tables' | 'final';
   const TABS: { id: TabId; label: string; icon: string }[] = [
     { id: 'now', label: 'Jetzt', icon: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3" fill="currentColor"/>' },
     { id: 'schedule', label: 'Spielplan', icon: '<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>' },
     { id: 'tables', label: 'Tabellen', icon: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>' },
     { id: 'final', label: 'Finale', icon: '<path d="M3 5h5v6h5M3 19h5v-6M13 11v2M13 12h8"/>' },
-    { id: 'scorers', label: 'Torschützen', icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7.5l3.8 2.8-1.5 4.4H9.7l-1.5-4.4z"/>' },
   ];
 
   // Tab steht im Hash der Adresse, damit Neuladen auf derselben Seite landet
@@ -104,10 +102,8 @@
       <Schedule {snapshot} />
     {:else if tab === 'tables'}
       <Tables {snapshot} />
-    {:else if tab === 'final'}
-      <Final {snapshot} />
     {:else}
-      <Scorers {snapshot} />
+      <Final {snapshot} />
     {/if}
   {:else if failed}
     <div class="card error" role="alert">
@@ -185,7 +181,7 @@
     inset: auto 0 0 0;
     z-index: 10;
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     height: calc(var(--nav-h) + env(safe-area-inset-bottom));
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--surface);

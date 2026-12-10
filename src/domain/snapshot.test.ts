@@ -10,7 +10,7 @@ const match = (nr: number, home: string, away: string, score?: [number, number],
 });
 
 const data = (matches: ResolvedMatch[], ranking: (string | null)[] = []): TournamentData => ({
-  settings: settings(), teams: [team('X', 'A'), team('Y', 'A')], matches, players: [], tables: [groupTable('A', ['X', 'Y'])], ranking,
+  settings: settings(), teams: [team('X', 'A'), team('Y', 'A')], matches, tables: [groupTable('A', ['X', 'Y'])], ranking,
 });
 
 describe('buildSnapshot', () => {
@@ -20,6 +20,17 @@ describe('buildSnapshot', () => {
     expect(s.liveIndex).toBe(1);
     expect(s.lastIndex).toBe(0);
     expect(s.champion).toBeNull();
+  });
+
+  it('ist vor Startzeit und erstem Ergebnis noch nicht gestartet und zeigt die ersten Spiele', () => {
+    const d = data([match(1, 'X', 'Y'), match(2, 'X', 'Y'), match(3, 'X', 'Y')]);
+    const before = new Date(2026, 10, 14, 13, 59).getTime();
+    const s = buildSnapshot(d, [], before);
+    expect(s.started).toBe(false);
+    expect(s.nextIndices).toEqual([0, 1]);
+    expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 0).getTime()).started).toBe(true);
+    // ein eingetragenes Ergebnis startet das Turnier auch vor der Uhrzeit
+    expect(buildSnapshot(data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]), [], before).started).toBe(true);
   });
 
   it('übernimmt Tabellen und Endplatzierung aus den Daten', () => {
