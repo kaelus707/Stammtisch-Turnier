@@ -1,5 +1,6 @@
 import { restOverview } from './rest';
 import { delayMinutes, findLast, findLive, findNext, plannedStart, sortByNr, startTimestamp } from './schedule';
+import { teamStats } from './stats';
 import type { ScheduledMatch, Snapshot, TournamentData } from './types';
 import { isFinished } from './types';
 
@@ -32,6 +33,7 @@ export function buildSnapshot(data: TournamentData, parseWarnings: string[] = []
     rest: restOverview(data.teams, matches, liveIndex, ranking),
     ranking,
     champion: liveIndex === null ? (ranking[0] ?? null) : null,
+    stats: teamStats(matches),
     warnings,
   };
 }

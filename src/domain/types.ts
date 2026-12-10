@@ -98,6 +98,15 @@ export interface RestEntry {
   place: number | null;
 }
 
+export interface TeamStats {
+  mostGoals: { teams: string[]; goals: number };
+  bestDefense: { teams: string[]; perGame: number };
+  /** null, wenn alle Spiele unentschieden endeten */
+  biggestWin: { nr: number; winner: string; loser: string; winnerGoals: number; loserGoals: number } | null;
+  totalGoals: number;
+  avgGoals: number;
+}
+
 export interface Snapshot {
   settings: Settings;
   tables: GroupTable[];
@@ -113,6 +122,7 @@ export interface Snapshot {
   /** Index 0 = Platz 1; null = noch offen */
   ranking: (string | null)[];
   champion: string | null;
+  stats: TeamStats | null;
   warnings: string[];
 }
 
