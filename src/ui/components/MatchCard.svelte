@@ -1,6 +1,7 @@
 <script lang="ts">
   import { DELAY_SHOW_MIN, formatTime } from '../../domain/schedule';
   import type { ScheduledMatch } from '../../domain/types';
+  import { myTeam } from '../myTeam.svelte';
   import LiveBadge from './LiveBadge.svelte';
 
   let { match, live = false, delay = 0 }: { match: ScheduledMatch; live?: boolean; delay?: number } = $props();
@@ -18,9 +19,9 @@
     {#if late}<span class="planned num">geplant {formatTime(match.startMinutes)}</span>{/if}
   </div>
   <div class="teams">
-    <span class="team home" class:pending={!match.homeSide.team} class:winner={match.winner !== null && match.winner === match.homeSide.team}>{match.homeSide.label}</span>
+    <span class="team home" class:pending={!match.homeSide.team} class:mine={match.homeSide.team === myTeam.name} class:winner={match.winner !== null && match.winner === match.homeSide.team}>{match.homeSide.label}</span>
     <span class="score num">{match.finished ? `${match.homeGoals}:${match.awayGoals}` : '–'}</span>
-    <span class="team away" class:pending={!match.awaySide.team} class:winner={match.winner !== null && match.winner === match.awaySide.team}>{match.awaySide.label}</span>
+    <span class="team away" class:pending={!match.awaySide.team} class:mine={match.awaySide.team === myTeam.name} class:winner={match.winner !== null && match.winner === match.awaySide.team}>{match.awaySide.label}</span>
   </div>
   {#if match.penalties && match.finished}<p class="pen num">n. N.</p>{/if}
   {#if match.undecided}<p class="hint">Unentschieden – Sieger unbestimmt</p>{/if}
@@ -40,6 +41,7 @@
   .live .team { font-size: clamp(1rem, 4.4vw, 1.15rem); }
   .pending { color: var(--text-muted); font-weight: 500; font-style: italic; }
   .winner { color: var(--text); }
+  .team.mine { text-decoration: underline; text-decoration-color: var(--accent-text); text-underline-offset: 3px; }
   .score { min-width: 2.6em; text-align: center; font-size: 1.2rem; font-weight: 800; }
   .live .score { font-size: 1.5rem; }
   .pen { margin: 2px 0 0; text-align: center; font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); }
