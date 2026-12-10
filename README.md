@@ -33,8 +33,13 @@ Blattnamen und Spaltenüberschriften nicht ändern.
     npm run check
     npm run template   # Vorlage neu erzeugen
     npm run demo       # Demo-CSVs aus der Vorlage neu rechnen
+    npm run qr         # public/qr.svg neu erzeugen
 
 Einmalig im Repo: Repository öffentlich stellen und unter Settings → Pages → Source „GitHub Actions“ wählen.
+
+## Aushang
+
+Die druckfertige A4-Seite mit QR-Code liegt unter `…/Stammtisch-Turnier/aushang.html` (Knopf „Drucken“). Der QR-Code `public/qr.svg` wird mit `npm run qr` erzeugt.
 
 ## Lizenzen
 
