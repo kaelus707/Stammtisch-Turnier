@@ -43,7 +43,7 @@ describe('parseTournament', () => {
     const { data, warnings } = parseTournament(base());
     expect(warnings).toEqual([]);
     expect(data.settings).toEqual({
-      name: 'Test-Turnier', date: '14.11.2026', startMinutes: 840, matchMinutes: 10, breakMinutes: 2,
+      name: 'Test-Turnier', date: '14.11.2026', startMinutes: 840, matchMinutes: 10, breakMinutes: 2, place: '',
     });
     expect(data.teams).toEqual([
       { name: 'Rot', group: 'A' }, { name: 'Blau', group: 'A' }, { name: 'Grün', group: 'B' }, { name: 'Gelb', group: 'B' },
@@ -99,6 +99,14 @@ describe('parseTournament', () => {
     const { data, warnings } = parseTournament(raw);
     expect(data.tables[0].rows.map((r) => r.team)).toEqual(['Rot']);
     expect(warnings).toContain('Gruppe A: Zeile „Blau“ enthält ungültige Zahlen, ignoriert.');
+  });
+
+  it('liest den optionalen Ort', () => {
+    const raw = { ...base(), Einstellungen: base().Einstellungen + '
+"Ort","Vereinsheim"' };
+    const { data, warnings } = parseTournament(raw);
+    expect(data.settings.place).toBe('Vereinsheim');
+    expect(warnings).toEqual([]);
   });
 
   it('akzeptiert Startzeit mit Sekunden', () => {

@@ -50,7 +50,7 @@ function parseSettings(rows: Row[], w: string[]): Settings {
   const rawBreak = get('Pause (Min.)');
   const breakMinutes = rawBreak === '' ? 2 : int(rawBreak);
   if (breakMinutes === null) w.push('Einstellung „Pause (Min.)“ ist ungültig, verwende 2.');
-  return { name: name || 'Stammtischturnier', date, startMinutes, matchMinutes, breakMinutes: breakMinutes ?? 2 };
+  return { name: name || 'Stammtischturnier', date, startMinutes, matchMinutes, breakMinutes: breakMinutes ?? 2, place: get('Ort') };
 }
 
 function parseTeams(rows: Row[], w: string[]): Team[] {

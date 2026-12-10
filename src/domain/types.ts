@@ -7,6 +7,8 @@ export interface Settings {
   startMinutes: number | null;
   matchMinutes: number | null;
   breakMinutes: number;
+  /** Veranstaltungsort; leer, wenn nicht gesetzt */
+  place: string;
 }
 
 export interface Team {
