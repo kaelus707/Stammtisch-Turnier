@@ -1,5 +1,6 @@
 <script lang="ts">
   import type { GroupTable } from '../../domain/types';
+  import { myTeam } from '../myTeam.svelte';
 
   let { table }: { table: GroupTable } = $props();
 </script>
@@ -23,7 +24,7 @@
       </thead>
       <tbody>
         {#each table.rows as r (r.team)}
-          <tr class:semi={r.rank <= 2}>
+          <tr class:semi={r.rank <= 2} class:mine={r.team === myTeam.name}>
             <td class="num">{r.rank}.</td>
             <td class="team">
               {r.team}{#if table.complete && r.lotPending}<span class="tag">Los ausstehend</span>{/if}
@@ -53,6 +54,7 @@
   th:first-child, td:first-child { padding-left: 16px; }
   th:last-child, td:last-child { padding-right: 16px; }
   .team { text-align: left; font-weight: 600; min-width: 7.5em; }
+  tr.mine { background: color-mix(in srgb, var(--accent) 14%, transparent); }
   .pts { font-weight: 800; }
   tr.semi td:first-child { box-shadow: inset 4px 0 0 var(--accent); }
   .tag { display: block; font-size: 0.75rem; font-weight: 500; color: var(--accent-text); }

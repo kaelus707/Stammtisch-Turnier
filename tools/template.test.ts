@@ -53,8 +53,9 @@ describe('buildWorkbook – Aufbau', () => {
   it('hat die Spielplan-Spalten laut Spec und 27 Spiele', () => {
     const plan = wb.getWorksheet('Spielplan')!;
     expect(plan.getRow(1).values).toEqual([
-      undefined, 'Nr.', 'Phase', 'Zeit', 'Runde', 'Code A', 'Team A', 'Code B', 'Team B', 'Tore A', 'Tore B', 'Sieger', 'Sieger-Code', 'Verlierer-Code',
+      undefined, 'Nr.', 'Phase', 'Zeit', 'Runde', 'Code A', 'Team A', 'Code B', 'Team B', 'Tore A', 'Tore B', 'Sieger', 'Sieger-Code', 'Verlierer-Code', 'n.N.',
     ]);
+    expect(plan.getColumn(14).hidden).toBeFalsy();
     expect(plan.rowCount).toBe(28);
     expect(plan.getColumn(12).hidden).toBe(true);
     expect(PLAN_ROW('Finale')).toBe(28);

@@ -7,6 +7,8 @@ export interface Settings {
   startMinutes: number | null;
   matchMinutes: number | null;
   breakMinutes: number;
+  /** Veranstaltungsort; leer, wenn nicht gesetzt */
+  place: string;
 }
 
 export interface Team {
@@ -24,6 +26,8 @@ export interface Match {
   away: string;
   homeGoals: number | null;
   awayGoals: number | null;
+  /** K.-o.-Spiel im Neunmeterschießen entschieden (Ergebnis inkl. Neunmeter) */
+  penalties: boolean;
 }
 
 export interface TournamentData {
@@ -94,6 +98,15 @@ export interface RestEntry {
   place: number | null;
 }
 
+export interface TeamStats {
+  mostGoals: { teams: string[]; goals: number };
+  bestDefense: { teams: string[]; perGame: number };
+  /** null, wenn alle Spiele unentschieden endeten */
+  biggestWin: { nr: number; winner: string; loser: string; winnerGoals: number; loserGoals: number } | null;
+  totalGoals: number;
+  avgGoals: number;
+}
+
 export interface Snapshot {
   settings: Settings;
   tables: GroupTable[];
@@ -101,12 +114,15 @@ export interface Snapshot {
   liveIndex: number | null;
   /** false vor Startzeit und erstem Ergebnis: dann ist kein Spiel live */
   started: boolean;
+  /** Minuten Verzug gegenüber Plan (0, wenn nichts läuft oder pünktlich) */
+  delay: number;
   nextIndices: number[];
   lastIndex: number | null;
   rest: RestEntry[];
   /** Index 0 = Platz 1; null = noch offen */
   ranking: (string | null)[];
   champion: string | null;
+  stats: TeamStats | null;
   warnings: string[];
 }
 

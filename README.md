@@ -13,8 +13,11 @@ Live-Seite fürs Stammtischturnier: https://kaelus707.github.io/Stammtisch-Turni
 
 Blattnamen und Spaltenüberschriften nicht ändern.
 
-- Ergebnisse nur im Blatt `Spielplan` in die gelben Spalten `Tore A` und `Tore B` eintragen, zwei Zahlen in zwei Zellen (nie `6:5` in eine Zelle – Google Tabellen macht daraus eine Uhrzeit). K.-o.-Spiele mit Neunmeterschießen als Gesamtergebnis inklusive Neunmeter, z. B. `6` und `5`.
+Nach dem Turnier den Sieger in `src/data/history.ts` bei `PAST_WINNERS` ganz oben eintragen und pushen.
+
+- Ergebnisse nur im Blatt `Spielplan` in die gelben Spalten `Tore A` und `Tore B` eintragen, zwei Zahlen in zwei Zellen (nie `6:5` in eine Zelle – Google Tabellen macht daraus eine Uhrzeit). K.-o.-Spiele mit Neunmeterschießen als Gesamtergebnis inklusive Neunmeter, z. B. `6` und `5`. Wurde das Spiel im Neunmeterschießen entschieden, trägst du in der gelben Spalte `n.N.` ein `x` ein.
 - Teamnamen stehen im Blatt `Teams` in der Spalte `Team`, ein Los bei Bedarf in `Los`. `Code` und `Gruppe` nicht ändern.
+- Optional: Eine Zeile `Ort` im Blatt `Einstellungen` (Spalte `Feld` = `Ort`, `Wert` = Veranstaltungsort) zeigt den Ort auf der Seite an.
 - Alles andere rechnet die Tabelle selbst: Gruppen A/B, K.-o.-Paarungen, Turnierbaum und Endplatzierung. Die Webseite zeigt es nur an. Graue Rechenhilfe und Formelzellen nicht überschreiben.
 
 ### Nach dem Upload prüfen
@@ -33,8 +36,13 @@ Blattnamen und Spaltenüberschriften nicht ändern.
     npm run check
     npm run template   # Vorlage neu erzeugen
     npm run demo       # Demo-CSVs aus der Vorlage neu rechnen
+    npm run qr         # public/qr.svg neu erzeugen
 
 Einmalig im Repo: Repository öffentlich stellen und unter Settings → Pages → Source „GitHub Actions“ wählen.
+
+## Aushang
+
+Die druckfertige A4-Seite mit QR-Code liegt unter `…/Stammtisch-Turnier/aushang.html` (Knopf „Drucken“). Der QR-Code `public/qr.svg` wird mit `npm run qr` erzeugt.
 
 ## Lizenzen
 

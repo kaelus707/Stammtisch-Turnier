@@ -4,7 +4,7 @@ import { buildSnapshot } from './snapshot';
 import type { ResolvedMatch, TournamentData } from './types';
 
 const match = (nr: number, home: string, away: string, score?: [number, number], extra: Partial<ResolvedMatch> = {}): ResolvedMatch => ({
-  nr, round: 'Test', group: null, home, away, homeGoals: score?.[0] ?? null, awayGoals: score?.[1] ?? null,
+  nr, round: 'Test', group: null, home, away, homeGoals: score?.[0] ?? null, awayGoals: score?.[1] ?? null, penalties: false,
   homeSide: { team: home, label: home }, awaySide: { team: away, label: away }, winner: null, loser: null, undecided: false,
   ...extra,
 });
@@ -31,6 +31,21 @@ describe('buildSnapshot', () => {
     expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 0).getTime()).started).toBe(true);
     // ein eingetragenes Ergebnis startet das Turnier auch vor der Uhrzeit
     expect(buildSnapshot(data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]), [], before).started).toBe(true);
+  });
+
+  it('berechnet den Verzug nur bei laufendem, überzogenem Spiel', () => {
+    const d = data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]);
+    expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 11).getTime()).delay).toBe(0);
+    // Spiel 2: geplant 14:12-14:22, um 14:34 sind es 12 Minuten
+    expect(buildSnapshot(d, [], new Date(2026, 10, 14, 14, 34).getTime()).delay).toBe(12);
+    expect(buildSnapshot(data([match(1, 'X', 'Y')]), [], new Date(2026, 10, 14, 13, 0).getTime()).delay).toBe(0);
+  });
+
+  it('zeigt keinen Verzug, wenn ein späteres Spiel schon ein Ergebnis hat oder nicht Turniertag ist', () => {
+    const skipped = data([match(1, 'X', 'Y'), match(2, 'X', 'Y', [1, 0])]);
+    expect(buildSnapshot(skipped, [], new Date(2026, 10, 14, 16, 0).getTime()).delay).toBe(0);
+    const d = data([match(1, 'X', 'Y', [1, 0]), match(2, 'X', 'Y')]);
+    expect(buildSnapshot(d, [], new Date(2026, 10, 15, 14, 34).getTime()).delay).toBe(0);
   });
 
   it('übernimmt Tabellen und Endplatzierung aus den Daten', () => {
